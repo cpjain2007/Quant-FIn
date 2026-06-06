@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+<style>
+text { font-family: Arial, sans-serif; fill: #111827; }
+.title { font-size: 24px; font-weight: 700; }
+.axis-label { font-size: 14px; font-weight: 700; }
+.tick { font-size: 12px; fill: #4b5563; }
+.grid { stroke: #e5e7eb; stroke-width: 1; }
+.axis { stroke: #374151; stroke-width: 1.5; }
+.series { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.legend { font-size: 14px; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff" />
+<text class="title" x="480" y="34" text-anchor="middle">Black-Scholes Terminal Spot CDF</text>
+<line class="grid" x1="84" y1="478.00" x2="772" y2="478.00" />
+<text class="tick" x="72" y="482.00" text-anchor="end">0</text>
+<line class="grid" x1="84" y1="396.80" x2="772" y2="396.80" />
+<text class="tick" x="72" y="400.80" text-anchor="end">0.2</text>
+<line class="grid" x1="84" y1="315.60" x2="772" y2="315.60" />
+<text class="tick" x="72" y="319.60" text-anchor="end">0.4</text>
+<line class="grid" x1="84" y1="234.40" x2="772" y2="234.40" />
+<text class="tick" x="72" y="238.40" text-anchor="end">0.6</text>
+<line class="grid" x1="84" y1="153.20" x2="772" y2="153.20" />
+<text class="tick" x="72" y="157.20" text-anchor="end">0.8</text>
+<line class="grid" x1="84" y1="72.00" x2="772" y2="72.00" />
+<text class="tick" x="72" y="76.00" text-anchor="end">1</text>
+<line class="grid" x1="84.00" y1="72" x2="84.00" y2="478" />
+<text class="tick" x="84.00" y="502" text-anchor="middle">0</text>
+<line class="grid" x1="198.67" y1="72" x2="198.67" y2="478" />
+<text class="tick" x="198.67" y="502" text-anchor="middle">50</text>
+<line class="grid" x1="313.33" y1="72" x2="313.33" y2="478" />
+<text class="tick" x="313.33" y="502" text-anchor="middle">100</text>
+<line class="grid" x1="428.00" y1="72" x2="428.00" y2="478" />
+<text class="tick" x="428.00" y="502" text-anchor="middle">150</text>
+<line class="grid" x1="542.67" y1="72" x2="542.67" y2="478" />
+<text class="tick" x="542.67" y="502" text-anchor="middle">200</text>
+<line class="grid" x1="657.33" y1="72" x2="657.33" y2="478" />
+<text class="tick" x="657.33" y="502" text-anchor="middle">250</text>
+<line class="grid" x1="772.00" y1="72" x2="772.00" y2="478" />
+<text class="tick" x="772.00" y="502" text-anchor="middle">300</text>
+<line class="axis" x1="84" y1="478" x2="772" y2="478" />
+<line class="axis" x1="84" y1="72" x2="84" y2="478" />
+<text class="axis-label" x="428" y="536" text-anchor="middle">Terminal spot</text>
+<text class="axis-label" transform="translate(24 275) rotate(-90)" text-anchor="middle">Cumulative probability</text>
+<polyline class="series" points="84.00,478.00 95.47,478.00 106.93,478.00 118.40,478.00 129.87,478.00 141.33,478.00 152.80,478.00 164.27,478.00 175.73,478.00 187.20,477.98 198.67,477.85 210.13,477.22 221.60,475.13 233.07,469.88 244.53,459.26 256.00,441.31 267.47,415.12 278.93,381.35 290.40,342.09 301.87,300.24 313.33,258.83 324.80,220.37 336.27,186.54 347.73,158.15 359.20,135.28 370.67,117.49 382.13,104.07 393.60,94.22 405.07,87.16 416.53,82.20 428.00,78.78 439.47,76.46 450.93,74.90 462.40,73.87 473.87,73.20 485.33,72.76 496.80,72.48 508.27,72.30 519.73,72.19 531.20,72.12 542.67,72.07 554.13,72.05 565.60,72.03 577.07,72.02 588.53,72.01 600.00,72.01 611.47,72.00 622.93,72.00 634.40,72.00 645.87,72.00 657.33,72.00 668.80,72.00 680.27,72.00 691.73,72.00 703.20,72.00 714.67,72.00 726.13,72.00 737.60,72.00 749.07,72.00 760.53,72.00 772.00,72.00" stroke="#2563eb" />
+<polyline class="series" points="84.00,478.00 95.47,478.00 106.93,478.00 118.40,478.00 129.87,477.97 141.33,477.78 152.80,476.99 164.27,474.89 175.73,470.58 187.20,463.29 198.67,452.56 210.13,438.32 221.60,420.87 233.07,400.76 244.53,378.71 256.00,355.47 267.47,331.75 278.93,308.18 290.40,285.26 301.87,263.39 313.33,242.82 324.80,223.74 336.27,206.22 347.73,190.29 359.20,175.93 370.67,163.05 382.13,151.59 393.60,141.42 405.07,132.45 416.53,124.56 428.00,117.65 439.47,111.61 450.93,106.33 462.40,101.74 473.87,97.75 485.33,94.29 496.80,91.29 508.27,88.69 519.73,86.44 531.20,84.49 542.67,82.81 554.13,81.36 565.60,80.10 577.07,79.01 588.53,78.07 600.00,77.26 611.47,76.56 622.93,75.96 634.40,75.43 645.87,74.98 657.33,74.59 668.80,74.25 680.27,73.96 691.73,73.70 703.20,73.48 714.67,73.29 726.13,73.12 737.60,72.98 749.07,72.86 760.53,72.75 772.00,72.65" stroke="#dc2626" />
+<line x1="804" y1="84" x2="832" y2="84" stroke="#2563eb" stroke-width="4" stroke-linecap="round" />
+<text class="legend" x="842" y="89">20% volatility</text>
+<line x1="804" y1="110" x2="832" y2="110" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+<text class="legend" x="842" y="115">40% volatility</text>
+</svg>

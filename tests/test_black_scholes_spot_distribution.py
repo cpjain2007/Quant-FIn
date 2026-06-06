@@ -1,5 +1,6 @@
 import math
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from black_scholes_spot_distribution import (  # noqa: E402
     build_distribution_rows,
     lognormal_cdf,
     summarize_distributions,
+    write_distribution_charts,
 )
 
 
@@ -57,6 +59,20 @@ class BlackScholesSpotDistributionTests(unittest.TestCase):
         self.assertIn("vol_40_pdf", rows[0])
         self.assertIn("vol_40_cdf", rows[0])
         self.assertIn("vol_40_bucket_probability", rows[0])
+
+    def test_chart_writer_outputs_svg_graphs(self) -> None:
+        rows = build_distribution_rows(DistributionParameters())
+
+        with tempfile.TemporaryDirectory() as directory:
+            paths = write_distribution_charts(Path(directory), rows)
+
+            self.assertEqual(len(paths), 3)
+            for path in paths:
+                contents = path.read_text()
+                self.assertTrue(path.name.endswith(".svg"))
+                self.assertIn("<svg", contents)
+                self.assertIn("20% volatility", contents)
+                self.assertIn("40% volatility", contents)
 
 
 if __name__ == "__main__":

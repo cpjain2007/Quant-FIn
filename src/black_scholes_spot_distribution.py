@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html
 import math
 from dataclasses import dataclass
 from pathlib import Path
@@ -18,6 +19,8 @@ from typing import Iterable, Sequence
 
 
 DEFAULT_VOLS = (0.20, 0.40)
+DEFAULT_CHARTS_DIR = Path("data/graphs")
+CHART_COLORS = ("#2563eb", "#dc2626", "#16a34a", "#9333ea", "#ea580c")
 SQRT_TWO = math.sqrt(2.0)
 SQRT_TWO_PI = math.sqrt(2.0 * math.pi)
 
@@ -322,6 +325,191 @@ def write_summary_markdown(
     path.write_text("\n".join(lines) + "\n")
 
 
+def _format_axis_value(value: float) -> str:
+    if abs(value) >= 100.0 or value == 0.0:
+        return f"{value:.0f}"
+    if abs(value) >= 1.0:
+        return f"{value:.2f}".rstrip("0").rstrip(".")
+    return f"{value:.4f}".rstrip("0").rstrip(".")
+
+
+def _scale_value(
+    value: float,
+    domain_min: float,
+    domain_max: float,
+    range_min: float,
+    range_max: float,
+) -> float:
+    if domain_max == domain_min:
+        return (range_min + range_max) / 2.0
+    return range_min + (value - domain_min) * (range_max - range_min) / (
+        domain_max - domain_min
+    )
+
+
+def _polyline_points(points: Sequence[tuple[float, float]]) -> str:
+    return " ".join(f"{x:.2f},{y:.2f}" for x, y in points)
+
+
+def _write_svg_line_chart(
+    path: Path,
+    title: str,
+    x_label: str,
+    y_label: str,
+    x_values: Sequence[float],
+    series: Sequence[tuple[str, Sequence[float], str]],
+    y_max: float | None = None,
+) -> None:
+    """Write a compact SVG line chart without requiring plotting dependencies."""
+
+    if not x_values:
+        raise ValueError("x_values cannot be empty")
+    if not series:
+        raise ValueError("series cannot be empty")
+
+    width = 960
+    height = 560
+    margin_left = 84
+    margin_right = 188
+    margin_top = 72
+    margin_bottom = 82
+    plot_left = margin_left
+    plot_right = width - margin_right
+    plot_top = margin_top
+    plot_bottom = height - margin_bottom
+
+    x_min = min(x_values)
+    x_max = max(x_values)
+    computed_y_max = max(max(values) for _, values, _ in series)
+    if y_max is None:
+        y_max = computed_y_max * 1.05 if computed_y_max > 0.0 else 1.0
+    y_min = 0.0
+
+    chart_lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+        "<style>",
+        "text { font-family: Arial, sans-serif; fill: #111827; }",
+        ".title { font-size: 24px; font-weight: 700; }",
+        ".axis-label { font-size: 14px; font-weight: 700; }",
+        ".tick { font-size: 12px; fill: #4b5563; }",
+        ".grid { stroke: #e5e7eb; stroke-width: 1; }",
+        ".axis { stroke: #374151; stroke-width: 1.5; }",
+        ".series { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }",
+        ".legend { font-size: 14px; }",
+        "</style>",
+        '<rect width="100%" height="100%" fill="#ffffff" />',
+        f'<text class="title" x="{width / 2:.0f}" y="34" text-anchor="middle">{html.escape(title)}</text>',
+    ]
+
+    for tick in range(6):
+        y_value = y_min + (y_max - y_min) * tick / 5.0
+        y = _scale_value(y_value, y_min, y_max, plot_bottom, plot_top)
+        chart_lines.extend(
+            [
+                f'<line class="grid" x1="{plot_left}" y1="{y:.2f}" x2="{plot_right}" y2="{y:.2f}" />',
+                f'<text class="tick" x="{plot_left - 12}" y="{y + 4:.2f}" text-anchor="end">{_format_axis_value(y_value)}</text>',
+            ]
+        )
+
+    for tick in range(7):
+        x_value = x_min + (x_max - x_min) * tick / 6.0
+        x = _scale_value(x_value, x_min, x_max, plot_left, plot_right)
+        chart_lines.extend(
+            [
+                f'<line class="grid" x1="{x:.2f}" y1="{plot_top}" x2="{x:.2f}" y2="{plot_bottom}" />',
+                f'<text class="tick" x="{x:.2f}" y="{plot_bottom + 24}" text-anchor="middle">{_format_axis_value(x_value)}</text>',
+            ]
+        )
+
+    chart_lines.extend(
+        [
+            f'<line class="axis" x1="{plot_left}" y1="{plot_bottom}" x2="{plot_right}" y2="{plot_bottom}" />',
+            f'<line class="axis" x1="{plot_left}" y1="{plot_top}" x2="{plot_left}" y2="{plot_bottom}" />',
+            f'<text class="axis-label" x="{(plot_left + plot_right) / 2:.0f}" y="{height - 24}" text-anchor="middle">{html.escape(x_label)}</text>',
+            f'<text class="axis-label" transform="translate(24 {(plot_top + plot_bottom) / 2:.0f}) rotate(-90)" text-anchor="middle">{html.escape(y_label)}</text>',
+        ]
+    )
+
+    for label, values, color in series:
+        points = [
+            (
+                _scale_value(x_value, x_min, x_max, plot_left, plot_right),
+                _scale_value(y_value, y_min, y_max, plot_bottom, plot_top),
+            )
+            for x_value, y_value in zip(x_values, values)
+        ]
+        chart_lines.append(
+            f'<polyline class="series" points="{_polyline_points(points)}" stroke="{color}" />'
+        )
+
+    legend_x = plot_right + 32
+    legend_y = plot_top + 12
+    for index, (label, _, color) in enumerate(series):
+        y = legend_y + index * 26
+        chart_lines.extend(
+            [
+                f'<line x1="{legend_x}" y1="{y}" x2="{legend_x + 28}" y2="{y}" stroke="{color}" stroke-width="4" stroke-linecap="round" />',
+                f'<text class="legend" x="{legend_x + 38}" y="{y + 5}">{html.escape(label)}</text>',
+            ]
+        )
+
+    chart_lines.append("</svg>")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(chart_lines) + "\n")
+
+
+def write_distribution_charts(
+    charts_dir: Path,
+    rows: Sequence[dict[str, float]],
+    volatilities: Sequence[float] = DEFAULT_VOLS,
+) -> list[Path]:
+    """Write SVG charts for density, CDF, and bucket probability."""
+
+    x_values = [row["spot"] for row in rows]
+    chart_specs = [
+        (
+            "black_scholes_spot_density.svg",
+            "Black-Scholes Terminal Spot Density",
+            "Terminal spot",
+            "Probability density",
+            "pdf",
+            None,
+        ),
+        (
+            "black_scholes_spot_cdf.svg",
+            "Black-Scholes Terminal Spot CDF",
+            "Terminal spot",
+            "Cumulative probability",
+            "cdf",
+            1.0,
+        ),
+        (
+            "black_scholes_spot_bucket_probability.svg",
+            "Black-Scholes Terminal Spot Bucket Probability",
+            "Terminal spot bucket center",
+            "Bucket probability",
+            "bucket_probability",
+            None,
+        ),
+    ]
+
+    paths: list[Path] = []
+    for file_name, title, x_label, y_label, column_suffix, y_max in chart_specs:
+        series = []
+        for index, volatility in enumerate(volatilities):
+            label = f"{volatility:.0%} volatility"
+            column = f"{volatility_label(volatility)}_{column_suffix}"
+            values = [row[column] for row in rows]
+            color = CHART_COLORS[index % len(CHART_COLORS)]
+            series.append((label, values, color))
+
+        path = charts_dir / file_name
+        _write_svg_line_chart(path, title, x_label, y_label, x_values, series, y_max)
+        paths.append(path)
+
+    return paths
+
+
 def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Generate Black-Scholes terminal spot distributions.",
@@ -342,6 +530,11 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
         "--summary",
         type=Path,
         default=Path("data/black_scholes_spot_distribution_summary.md"),
+    )
+    parser.add_argument(
+        "--charts-dir",
+        type=Path,
+        default=DEFAULT_CHARTS_DIR,
     )
     return parser.parse_args(argv)
 
@@ -371,6 +564,7 @@ def main(argv: Iterable[str] | None = None) -> int:
 
     write_distribution_csv(args.csv, rows, volatilities)
     write_summary_markdown(args.summary, parameters, summaries)
+    write_distribution_charts(args.charts_dir, rows, volatilities)
     return 0
 
 

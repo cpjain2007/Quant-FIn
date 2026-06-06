@@ -20,7 +20,15 @@ The default scenario uses:
 - Volatilities: `20%` and `40%`
 - Spot grid: `0` to `300` in `5` point buckets
 
-Rebuild the CSV distribution and summary:
+Generated outputs:
+
+- `data/black_scholes_spot_distribution.csv`
+- `data/black_scholes_spot_distribution_summary.md`
+- `data/graphs/black_scholes_spot_density.svg`
+- `data/graphs/black_scholes_spot_cdf.svg`
+- `data/graphs/black_scholes_spot_bucket_probability.svg`
+
+Rebuild the CSV distribution, summary, and graphs:
 
 ```bash
 python3 src/black_scholes_spot_distribution.py
