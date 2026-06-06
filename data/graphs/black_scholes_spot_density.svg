@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+<style>
+text { font-family: Arial, sans-serif; fill: #111827; }
+.title { font-size: 24px; font-weight: 700; }
+.axis-label { font-size: 14px; font-weight: 700; }
+.tick { font-size: 12px; fill: #4b5563; }
+.grid { stroke: #e5e7eb; stroke-width: 1; }
+.axis { stroke: #374151; stroke-width: 1.5; }
+.series { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.legend { font-size: 14px; }
+</style>
+<rect width="100%" height="100%" fill="#ffffff" />
+<text class="title" x="480" y="34" text-anchor="middle">Black-Scholes Terminal Spot Density</text>
+<line class="grid" x1="84" y1="478.00" x2="772" y2="478.00" />
+<text class="tick" x="72" y="482.00" text-anchor="end">0</text>
+<line class="grid" x1="84" y1="396.80" x2="772" y2="396.80" />
+<text class="tick" x="72" y="400.80" text-anchor="end">0.0044</text>
+<line class="grid" x1="84" y1="315.60" x2="772" y2="315.60" />
+<text class="tick" x="72" y="319.60" text-anchor="end">0.0087</text>
+<line class="grid" x1="84" y1="234.40" x2="772" y2="234.40" />
+<text class="tick" x="72" y="238.40" text-anchor="end">0.0131</text>
+<line class="grid" x1="84" y1="153.20" x2="772" y2="153.20" />
+<text class="tick" x="72" y="157.20" text-anchor="end">0.0174</text>
+<line class="grid" x1="84" y1="72.00" x2="772" y2="72.00" />
+<text class="tick" x="72" y="76.00" text-anchor="end">0.0218</text>
+<line class="grid" x1="84.00" y1="72" x2="84.00" y2="478" />
+<text class="tick" x="84.00" y="502" text-anchor="middle">0</text>
+<line class="grid" x1="198.67" y1="72" x2="198.67" y2="478" />
+<text class="tick" x="198.67" y="502" text-anchor="middle">50</text>
+<line class="grid" x1="313.33" y1="72" x2="313.33" y2="478" />
+<text class="tick" x="313.33" y="502" text-anchor="middle">100</text>
+<line class="grid" x1="428.00" y1="72" x2="428.00" y2="478" />
+<text class="tick" x="428.00" y="502" text-anchor="middle">150</text>
+<line class="grid" x1="542.67" y1="72" x2="542.67" y2="478" />
+<text class="tick" x="542.67" y="502" text-anchor="middle">200</text>
+<line class="grid" x1="657.33" y1="72" x2="657.33" y2="478" />
+<text class="tick" x="657.33" y="502" text-anchor="middle">250</text>
+<line class="grid" x1="772.00" y1="72" x2="772.00" y2="478" />
+<text class="tick" x="772.00" y="502" text-anchor="middle">300</text>
+<line class="axis" x1="84" y1="478" x2="772" y2="478" />
+<line class="axis" x1="84" y1="72" x2="84" y2="478" />
+<text class="axis-label" x="428" y="536" text-anchor="middle">Terminal spot</text>
+<text class="axis-label" transform="translate(24 275) rotate(-90)" text-anchor="middle">Probability density</text>
+<polyline class="series" points="84.00,478.00 95.47,478.00 106.93,478.00 118.40,478.00 129.87,478.00 141.33,478.00 152.80,478.00 164.27,478.00 175.73,477.96 187.20,477.58 198.67,475.42 210.13,467.59 221.60,447.49 233.07,408.59 244.53,349.19 256.00,275.54 267.47,200.50 278.93,138.62 290.40,100.79 301.87,91.33 313.33,108.00 324.80,144.19 336.27,191.71 347.73,242.97 359.20,292.23 370.67,335.92 382.13,372.41 393.60,401.48 405.07,423.75 416.53,440.27 428.00,452.20 439.47,460.62 450.93,466.44 462.40,470.40 473.87,473.06 485.33,474.81 496.80,475.96 508.27,476.70 519.73,477.18 531.20,477.48 542.67,477.68 554.13,477.80 565.60,477.88 577.07,477.92 588.53,477.95 600.00,477.97 611.47,477.98 622.93,477.99 634.40,477.99 645.87,478.00 657.33,478.00 668.80,478.00 680.27,478.00 691.73,478.00 703.20,478.00 714.67,478.00 726.13,478.00 737.60,478.00 749.07,478.00 760.53,478.00 772.00,478.00" stroke="#2563eb" />
+<polyline class="series" points="84.00,478.00 95.47,478.00 106.93,478.00 118.40,477.96 129.87,477.38 141.33,474.41 152.80,466.04 164.27,449.89 175.73,425.75 187.20,395.68 198.67,363.15 210.13,331.76 221.60,304.50 233.07,283.27 244.53,268.90 256.00,261.36 267.47,260.00 278.93,263.87 290.40,271.83 301.87,282.79 313.33,295.75 324.80,309.87 336.27,324.45 347.73,338.97 359.20,353.04 370.67,366.39 382.13,378.84 393.60,390.31 405.07,400.76 416.53,410.20 428.00,418.65 439.47,426.18 450.93,432.85 462.40,438.73 473.87,443.89 485.33,448.41 496.80,452.36 508.27,455.80 519.73,458.80 531.20,461.39 542.67,463.64 554.13,465.59 565.60,467.28 577.07,468.74 588.53,470.00 600.00,471.08 611.47,472.02 622.93,472.83 634.40,473.53 645.87,474.14 657.33,474.66 668.80,475.11 680.27,475.49 691.73,475.83 703.20,476.12 714.67,476.37 726.13,476.58 737.60,476.77 749.07,476.93 760.53,477.07 772.00,477.19" stroke="#dc2626" />
+<line x1="804" y1="84" x2="832" y2="84" stroke="#2563eb" stroke-width="4" stroke-linecap="round" />
+<text class="legend" x="842" y="89">20% volatility</text>
+<line x1="804" y1="110" x2="832" y2="110" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+<text class="legend" x="842" y="115">40% volatility</text>
+</svg>
